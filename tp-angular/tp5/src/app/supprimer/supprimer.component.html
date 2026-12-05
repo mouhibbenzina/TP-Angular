@@ -1,0 +1,13 @@
+<h1>Supprimer un produit</h1>
+
+@if (message) {
+  <div [class]="erreur ? 'msg-erreur' : 'msg-succes'">{{ message }}</div>
+}
+
+@if (id) {
+  <div>
+    Voulez vous vraiment supprimer le produit d'id {{ id }} <br>
+    <button (click)="valider()">Oui</button>
+    <button (click)="annuler()">Annuler</button>
+  </div>
+}

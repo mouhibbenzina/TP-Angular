@@ -1,0 +1,30 @@
+<h2>Liste des Livres</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Titre</th>
+      <th>Auteur</th>
+      <th>Prix</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (livre of livres; track livre.id) {
+      <tr>
+        <td>{{ livre.id }}</td>
+        <td>{{ livre.titre }}</td>
+        <td>{{ livre.auteur }}</td>
+        <td>{{ livre.prix }} €</td>
+        <td>
+          <button [routerLink]="['/modifier', livre.id]">Modifier</button>
+          <button (click)="supprimer(livre.id!)">Supprimer</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<br />
+<a routerLink="/ajouter">Ajouter un livre</a>

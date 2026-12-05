@@ -1,0 +1,19 @@
+<h2>Ajouter un Livre</h2>
+
+<form #livreForm="ngForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Titre :</label>
+    <input type="text" name="titre" [(ngModel)]="livre.titre" required />
+  </div>
+  <div>
+    <label>Auteur :</label>
+    <input type="text" name="auteur" [(ngModel)]="livre.auteur" required />
+  </div>
+  <div>
+    <label>Prix :</label>
+    <input type="number" name="prix" [(ngModel)]="livre.prix" required />
+  </div>
+  <br />
+  <button type="submit" [disabled]="livreForm.invalid">Ajouter</button>
+  <a routerLink="/">Annuler</a>
+</form>

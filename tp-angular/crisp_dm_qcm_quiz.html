@@ -1,0 +1,117 @@
+
+<h2 class="sr-only">Quiz QCM - Méthodologie CRISP-DM, 20 questions</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.quiz-wrap{padding:1rem 0;max-width:660px}
+.progress-bar{height:4px;background:var(--color-border-tertiary);border-radius:2px;margin-bottom:1.5rem}
+.progress-fill{height:4px;background:#7F77DD;border-radius:2px;transition:width 0.3s}
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.q-counter{font-size:13px;color:var(--color-text-secondary)}
+.q-score{font-size:13px;font-weight:500;color:#534AB7}
+.q-text{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:1.25rem;line-height:1.6}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{padding:12px 16px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);cursor:pointer;font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);text-align:left;transition:border-color 0.15s,background 0.15s}
+.opt:hover:not(:disabled){border-color:var(--color-border-secondary);background:var(--color-background-secondary)}
+.opt.correct{border-color:#1D9E75;background:#E1F5EE;color:#085041}
+.opt.wrong{border-color:#D85A30;background:#FAECE7;color:#4A1B0C}
+.opt.reveal{border-color:#1D9E75;background:#E1F5EE;color:#085041}
+.opt:disabled{cursor:default}
+.feedback{margin-top:1rem;font-size:13px;padding:10px 14px;border-radius:var(--border-radius-md);line-height:1.5}
+.feedback.ok{background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5}
+.feedback.ko{background:#FAECE7;color:#4A1B0C;border:0.5px solid #F0997B}
+.nav{margin-top:1.25rem;display:flex;justify-content:flex-end}
+.btn-next{padding:8px 20px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:pointer;font-size:14px;color:var(--color-text-primary)}
+.btn-next:hover{background:var(--color-background-secondary)}
+.result{padding:1.5rem 0;text-align:center}
+.result h3{font-size:20px;font-weight:500;margin-bottom:.5rem;color:var(--color-text-primary)}
+.result p{font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.score-big{font-size:48px;font-weight:500;color:#534AB7;margin:1rem 0}
+.btn-restart{padding:10px 24px;border:0.5px solid #7F77DD;border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:pointer;font-size:14px;color:#534AB7}
+.btn-restart:hover{background:#EEEDFE}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);background:#EEEDFE;color:#3C3489;margin-bottom:.75rem}
+</style>
+
+<div class="quiz-wrap" id="app"></div>
+
+<script>
+const qs = [
+  {q:"Que signifie l'acronyme CRISP-DM ?",opts:["Cross-Industry Standard Process for Data Mining","Creative Research & Intelligent System for Data Management","Cross-Industrial System Process for Data Modeling","Collaborative Research In Science & Programming – Data Mining"],a:0,exp:"CRISP-DM = Cross-Industry Standard Process for Data Mining, publié en 1999.",tag:"Définition"},
+  {q:"En quelle année CRISP-DM a-t-il été publié ?",opts:["1995","1999","2003","2010"],a:1,exp:"CRISP-DM a été développé par IBM et publié en 1999.",tag:"Définition"},
+  {q:"Combien de phases comporte CRISP-DM ?",opts:["4","5","6","7"],a:2,exp:"CRISP-DM comporte 6 phases : compréhension métier, compréhension des données, préparation des données, modélisation, évaluation, déploiement.",tag:"Structure"},
+  {q:"Quelle est la PREMIÈRE phase de CRISP-DM ?",opts:["Compréhension des données","Préparation des données","Compréhension du problème métier","Modélisation"],a:2,exp:"La première phase est la compréhension du problème métier (Business Understanding).",tag:"Phases"},
+  {q:"Quelle phase de CRISP-DM consomme généralement 50 à 80% de l'effort total d'un projet ?",opts:["Modélisation","Déploiement","Préparation des données","Évaluation"],a:2,exp:"La préparation des données (data munging) est l'étape la plus longue, représentant souvent 50 à 80% de l'effort.",tag:"Phases"},
+  {q:"Quelle propriété caractérise la structure de CRISP-DM par rapport aux autres méthodologies ?",opts:["Linéaire — on ne peut pas revenir en arrière","Cyclique — les transitions entre étapes peuvent être inversées","Parallèle — toutes les phases s'exécutent simultanément","Séquentielle stricte — aucune itération possible"],a:1,exp:"CRISP-DM a une nature cyclique et les transitions entre étapes peuvent être inversées, contrairement à une approche waterfall pure.",tag:"Structure"},
+  {q:"Parmi ces méthodologies, laquelle est la plus utilisée selon le sondage datascience-pm.com ?",opts:["Scrum (18%)","SEMMA (1%)","CRISP-DM (49%)","TDSP (4%)"],a:2,exp:"CRISP-DM est utilisé par 49% des data scientists selon le sondage, loin devant Scrum (18%).",tag:"Comparaison"},
+  {q:"Que signifie l'acronyme KDD ?",opts:["Knowledge Data Discover","Key Data Distribution","Knowledge Discovery in Databases","Kernel-Driven Data"],a:2,exp:"KDD = Knowledge Discovery in Databases (Extraction de Connaissances à partir des Données), proposé par Fayyad en 1996.",tag:"Comparaison"},
+  {q:"Quelle est la tâche principale qui consiste à corriger ou supprimer des valeurs erronées dans les données ?",opts:["Sélection des données","Intégration des données","Nettoyage des données","Formatage des données"],a:2,exp:"Le nettoyage des données traite les valeurs manquantes/erronées. Sans nettoyage, on risque l'effet 'Garbage In, Garbage Out'.",tag:"Préparation"},
+  {q:"Quel est le risque majeur si la phase de préparation des données est mal réalisée ?",opts:["Le modèle sera trop lent","Garbage In, Garbage Out","Le déploiement sera impossible","L'évaluation sera biaisée seulement"],a:1,exp:"'Garbage In, Garbage Out' : un modèle entraîné sur des données de mauvaise qualité produit des résultats inutilisables.",tag:"Préparation"},
+  {q:"Dans la phase de modélisation, que représente `reg = LinearRegression().fit(X, y)` ?",opts:["La construction du modèle","L'évaluation du modèle","La préparation des données","Le déploiement"],a:0,exp:"Cette ligne Python correspond à la tâche 'Construire le modèle' dans la phase de modélisation.",tag:"Modélisation"},
+  {q:"Quelle phase vérifie que le modèle répond aux objectifs métier définis au départ ?",opts:["Modélisation","Préparation des données","Évaluation","Déploiement"],a:2,exp:"L'évaluation examine quel modèle répond le mieux aux besoins métier et valide les résultats par rapport aux critères définis en phase 1.",tag:"Phases"},
+  {q:"Quelle est la dernière phase de CRISP-DM ?",opts:["Évaluation","Modélisation","Rapport final","Déploiement"],a:3,exp:"Le déploiement est la phase finale. Il consiste en la mise en production du modèle pour les utilisateurs finaux.",tag:"Phases"},
+  {q:"Parmi les tâches suivantes, laquelle appartient à la phase de DÉPLOIEMENT ?",opts:["Vérifier la qualité des données","Planifier la surveillance et la maintenance","Construire le modèle","Collecter les données initiales"],a:1,exp:"'Planifier la surveillance et la maintenance' est une tâche de la phase de déploiement, pour éviter les problèmes post-production.",tag:"Déploiement"},
+  {q:"Quelle critique principale est faite à CRISP-DM concernant son caractère organisationnel ?",opts:["Il est trop complexe à comprendre","Il ne supporte pas Python","Il n'est pas un cadre de coordination d'équipe","Il impose trop d'itérations"],a:2,exp:"CRISP-DM n'est pas une véritable méthodologie de gestion de projet : il suppose une petite équipe soudée et ignore la coordination des projets d'envergure.",tag:"Critique"},
+  {q:"CRISP-DM est souvent critiqué pour ne pas avoir été mis à jour depuis 1999. Quelle conséquence principale cela entraîne-t-il ?",opts:["Il ne supporte pas le machine learning","Il ne répond pas aux exigences des projets modernes à grande échelle","Il est incompatible avec Scrum","Il ne peut pas être utilisé en Tunisie"],a:1,exp:"CRISP-DM est jugé désuet car il ne répond pas aux exigences des projets modernes de data science à grande échelle (ex : support opérationnel, MLOps).",tag:"Critique"},
+  {q:"Dans l'exemple d'intégration CRISP-DM + Scrum, à quel Sprint correspond la phase 'Compréhension des données' ?",opts:["Sprint 0","Sprint 1","Sprint 2","Sprint 3"],a:1,exp:"Dans l'exemple fourni, Sprint 1 = Compréhension des données (collecte, analyse exploratoire, visualisations).",tag:"Scrum"},
+  {q:"Quelle affirmation est VRAIE concernant la phase de compréhension métier ?",opts:["Elle est optionnelle si les données sont déjà disponibles","C'est la phase la plus courte et sans importance","Elle est essentielle pour garantir une approche homogène avant la mise en œuvre","Elle consiste uniquement à collecter les données"],a:2,exp:"La compréhension métier est indispensable — elle garantit l'alignement entre les objectifs du projet et les besoins réels, comme les fondations d'une maison.",tag:"Phases"},
+  {q:"Quelle est la différence principale entre l'évaluation du modèle (phase Modélisation) et la phase Évaluation ?",opts:["Il n'y a aucune différence","La phase Modélisation évalue techniquement ; la phase Évaluation vérifie l'alignement avec les besoins métier","La phase Évaluation est uniquement statistique","La phase Modélisation est plus importante"],a:1,exp:"L'évaluation en Modélisation = évaluation technique. La phase Évaluation = vérification de l'alignement avec les objectifs métier et décision de déploiement.",tag:"Phases"},
+  {q:"Quel outil Python est mentionné dans le cours pour la modélisation par régression linéaire ?",opts:["TensorFlow","sklearn.linear_model.LinearRegression","pandas.fit()","numpy.regress()"],a:1,exp:"Le cours cite `reg = LinearRegression().fit(X, y)` (sklearn.linear_model.LinearRegression) comme exemple de construction de modèle.",tag:"Modélisation"}
+];
+
+let cur=0, score=0, answered=false;
+
+function render(){
+  const app=document.getElementById('app');
+  if(cur>=qs.length){
+    const pct=Math.round(score/qs.length*100);
+    let mention=pct>=80?"Excellent !":pct>=60?"Bien !":pct>=40?"Passable":"À revoir";
+    app.innerHTML=`<div class="result">
+      <div class="score-big">${score}/${qs.length}</div>
+      <h3>${mention}</h3>
+      <p>${pct}% de bonnes réponses</p>
+      <button class="btn-restart" onclick="restart()">Recommencer</button>
+    </div>`;
+    return;
+  }
+  const q=qs[cur];
+  const pct=Math.round(cur/qs.length*100);
+  app.innerHTML=`
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="q-header">
+      <span class="q-counter">Question ${cur+1} / ${qs.length}</span>
+      <span class="q-score">Score : ${score}</span>
+    </div>
+    <div class="tag">${q.tag}</div>
+    <p class="q-text">${q.q}</p>
+    <div class="options" id="opts">
+      ${q.opts.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+    </div>
+    <div id="fb"></div>
+    <div class="nav" id="nav" style="display:none">
+      <button class="btn-next" onclick="next()">${cur+1<qs.length?'Question suivante →':'Voir les résultats →'}</button>
+    </div>`;
+}
+
+function pick(i){
+  if(answered)return;
+  answered=true;
+  const q=qs[cur];
+  const opts=document.querySelectorAll('.opt');
+  opts.forEach(o=>o.disabled=true);
+  if(i===q.a){
+    score++;
+    opts[i].classList.add('correct');
+    document.getElementById('fb').innerHTML=`<div class="feedback ok"><strong>Correct !</strong> ${q.exp}</div>`;
+  } else {
+    opts[i].classList.add('wrong');
+    opts[q.a].classList.add('reveal');
+    document.getElementById('fb').innerHTML=`<div class="feedback ko"><strong>Incorrect.</strong> ${q.exp}</div>`;
+  }
+  document.getElementById('nav').style.display='flex';
+}
+
+function next(){cur++;answered=false;render();}
+function restart(){cur=0;score=0;answered=false;render();}
+
+render();
+</script>

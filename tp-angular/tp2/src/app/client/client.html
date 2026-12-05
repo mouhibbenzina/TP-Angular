@@ -1,0 +1,48 @@
+<h1>Infos Client</h1>
+Nom : {{nom}} <br>
+Age : {{age}} <br>
+Couleur : {{couleur}} <br>
+<img [src]="pathImage" style="width:200px;height:200px;">
+<div style="width:200px;height:200px" [style.background-color]="couleur"></div>
+<hr>
+<button (click)="affiche()">Afficher</button>
+<hr>
+Choisir la couleur :
+<select #cl (change)="changerCouleur(cl)">
+  <option value="red">Rouge</option>
+  <option value="blue">Bleu</option>
+  <option value="orange">Orange</option>
+  <option value="green">Vert</option>
+  <option value="pink">Rose</option>
+</select>
+<hr>
+Saisir l'âge : <input type="number" #a>
+<button (click)="changerAge(a)">Valider</button>
+<hr>
+
+<h3>Two Way Binding</h3>
+Modifier le nom : <input type="text" [(ngModel)]="nom"> <br><br>
+Modifier l'âge : <input type="number" [(ngModel)]="age"> <br>
+<h4>Les adresses du client :</h4>
+<ul>
+  <li *ngFor="let item of lesadresses">{{item}}</li>
+</ul>
+
+<h5>Prix des achats</h5>
+<table border="1">
+  <tr>
+    <th>Indice</th><th>Prix</th>
+  </tr>
+  <tr *ngFor="let p of prixAchats; let i = index">
+    <td>{{i}}</td>
+    <td>{{p}}</td>
+  </tr>
+</table>
+<p *ngIf="age > 25">Payez par carte</p>
+
+<button *ngIf="active">Acheter</button>
+
+<h3>Etat de solde</h3>
+<div *ngIf="solde <= 0; then thenBlock else elseBlock"></div>
+<ng-template #thenBlock>Recharge immédiate</ng-template>
+<ng-template #elseBlock>Recharge le plus tôt possible</ng-template>

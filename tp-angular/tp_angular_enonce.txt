@@ -1,0 +1,48 @@
+creer un modele <<Livre>>
+ajouter ensuite les prop du modele <<livre>> avec ces info:
+id:number(auto generated )
+titre:string (obligatoire)
+autreur: string(obligatoire)
+prix:number(obligatoire)
+exercice 3: creation repo
+creer un repo pour le modele livre
+utiliser une base de donness "memory"
+exercice 4: creation controleur
+creer controleur REST LivreController
+GET/livres
+GET/livres/{id}
+POST /livres
+PUT/livres/{id}
+DELETE /livres/{id}
+exercice5: tester l'api
+utiliser l'outil postman pour tester l'api rest
+partie 2:
+exercice 7: creer une interface Livre dans: src/app/models/livre.ts
+avec attribut id: number titre:string auteur:string prix:number 
+creer un service LivreService 
+importer HttpClientModule dans app.module.ts afin de permettre les appels http 
+importer egalement FormsModule dans  app.module.ts pour gerer les formulaires angular
+dans LivreService utiliser HttpClient pour appeler API REST URL:HTTP://localhost:3000/livres
+methodes demandes : getLivres() , getLivreById(id) , addLivre(livre) , updateLivre(id,livre) , deleteLivre(id)
+creer les composants suivants: ListeLivresComponent , AjouterLivreComponent ,ModifierLivreComponent
+configurer les routes suivants dans app-routing.module.ts
+/livres ->ListeLivresComponent
+/ajouter ->AjouterLivreComponent
+/modifier/:id/ -> ModifierLivreComponent
+ListeLivresComponent:
+afficher la liste de livres dans un tableau
+ajouter un bouton supprimer
+ajouter un bouton modifier 
+AjouterLivresComponent:
+creer un formulaire (Reactive forms ou template Driven)
+ajouter livre via post
+ModifierLivreComponent:
+Recuperer id depuis Url
+afficher informations du livre 
+modifier livre via put
+exercice10:
+tester :
+affichage de la liste des livre
+ajout d'un livre
+modification d'un livre
+suppresion d'un livre

@@ -1,0 +1,31 @@
+<h3>Liste de tous les produits</h3>
+
+@if (message) {
+  <div [class]="erreur ? 'msg-erreur' : 'msg-succes'">{{ message }}</div>
+}
+
+<table border="2">
+  <tr>
+    <th> Id </th>
+    <th> Libelle </th>
+    <th> Prix </th>
+    <th> Date création </th>
+    <th> Action </th>
+  </tr>
+  @for (p of lesproduits; track p.id) {
+    <tr>
+      <td> {{ p.id }} </td>
+      <td> {{ p.libelle }} </td>
+      <td> {{ p.prix }} </td>
+      <td> {{ p.date_creation | date:'shortDate' }} </td>
+      <td>
+        <a [routerLink]="['/supprimer', p.id]"> Supprimer </a>
+        &nbsp;
+        <a [routerLink]="['/modifier', p.id]"> Modifier </a>
+      </td>
+    </tr>
+  }
+  @empty {
+    <tr><td colspan="5">Aucun produit trouvé.</td></tr>
+  }
+</table>

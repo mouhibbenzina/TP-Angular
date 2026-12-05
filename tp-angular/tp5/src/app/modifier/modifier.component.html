@@ -1,0 +1,13 @@
+<h1>Modifier Produit</h1>
+
+@if (message) {
+  <div [class]="erreur ? 'msg-erreur' : 'msg-succes'">{{ message }}</div>
+}
+
+<form #f="ngForm" (ngSubmit)="modifier(f)">
+  Id               <input type="number" readonly  name="id"   [ngModel]="p?.id">                          <br>
+  Libelle          <input type="text"   required  name="lib"  [ngModel]="p?.libelle">                     <br>
+  Prix             <input type="number" required  name="prix" [ngModel]="p?.prix">                        <br>
+  Date de création <input type="date"   required  name="dc"   [ngModel]="p?.date_creation | date:'yyyy-MM-dd'"> <br>
+  <button type="submit">Modifier</button>
+</form>

@@ -1,0 +1,12 @@
+<h1>Formulaire pour ajouter un produit</h1>
+
+@if (message) {
+  <div [class]="erreur ? 'msg-erreur' : 'msg-succes'">{{ message }}</div>
+}
+
+<form #f="ngForm" (ngSubmit)="ajouter(f)">
+  Libelle          <input type="text"   required ngModel name="lib">  <br>
+  Prix             <input type="number" required ngModel name="prix"> <br>
+  Date de création <input type="date"   required ngModel name="dc">   <br>
+  <button type="submit">Ajouter</button>
+</form>

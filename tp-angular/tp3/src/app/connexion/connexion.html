@@ -1,0 +1,10 @@
+<h1>Formulaire de connexion</h1>
+<div class="error" *ngIf="msgErreur">
+    {{msgErreur}}
+</div>
+<form #f="ngForm" (ngSubmit)="verifier(f)">
+    Email : <input type="email" name="email" required><br>
+    Password : <input type="password" name="password" required><br>
+    <button type="submit">Se connecter</button>
+    
+</form>

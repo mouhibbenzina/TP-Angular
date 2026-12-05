@@ -1,0 +1,9 @@
+div {
+    width: 460px;
+    min-height: 130px;
+    background-color: orange;
+    border: 2px solid white;
+    margin: 4px;
+    padding: 6px;
+    overflow: hidden;
+}
